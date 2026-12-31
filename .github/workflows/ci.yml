@@ -46,6 +46,8 @@ jobs:
       - run: cmake -S . -B build -G Ninja
       - run: cmake --build build
       - run: ctest --test-dir build -j4 --output-on-failure
+      # The release is built without the PATH of Windows: the executable is tested like that too.
+      - run: PATH=/ucrt64/bin:/usr/bin:/c/Windows/System32:/c/Windows ctest --test-dir build -R e2e --output-on-failure
 
   # Not supported yet: it shows how far it is, without failing the whole run.
   macos:

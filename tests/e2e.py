@@ -26,6 +26,8 @@ EXE = ".exe" if os.name == "nt" else ""
 RUDO = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "build" / f"rudo{EXE}"
 HELPER = RUDO.parent / f"rudo_helper{EXE}"
 CPP_CLIENT = RUDO.parent / f"rudo_client{EXE}"
+# The `.py` programs of the scenarios run with the `python` of the PATH: this one, if there is no other.
+os.environ["PATH"] = os.environ.get("PATH", "") + os.pathsep + str(Path(sys.executable).parent)
 
 GOOD = '{"supplier":"Sol","base":100,"vat":21,"total":121}'
 BAD_SUM = '{"supplier":"Sol","base":100,"vat":21,"total":212}'
