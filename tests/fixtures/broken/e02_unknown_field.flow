@@ -1,0 +1,12 @@
+flow invoices
+
+step data
+  modle   = "qwen3:4b-instruct"
+  prompt  = """
+Extract the data of this invoice. Do not compute anything: copy what appears.
+
+{input}
+"""
+  output  = { supplier: string, base: number, vat: number, total: number }
+  check   = abs(base + vat - total) < 0.01
+  retry   = 2

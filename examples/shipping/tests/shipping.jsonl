@@ -1,0 +1,6 @@
+{"id": "box", "input_file": "../inputs/box.txt", "expect": {"kg": 2.5, "urgent": false, "price": 6.5}}
+{"id": "tomorrow", "input_file": "../inputs/tomorrow.txt", "expect": {"kg": 0.8, "urgent": true, "price": 9.6}}
+{"id": "question", "input_file": "../inputs/question.txt", "expect_reject": true}
+{"id": "in-words", "input": "Three kilos to Lyon, as soon as you can.", "expect": {"kg": 3, "urgent": true, "price": 14}}
+{"id": "any-day", "input": "A 12 kg suitcase to Vigo. Any day next month is fine.", "expect": {"kg": 12, "urgent": false, "price": 16}}
+{"id": "the-rate-alone", "step": "price", "given": {"read.kg": 10, "read.urgent": true}, "expect": {"price": 28}}

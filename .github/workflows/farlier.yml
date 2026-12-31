@@ -1,0 +1,100 @@
+# Generado por farlier.py adoptar --publico. Para actualizarlo, vuelve a ejecutarlo.
+name: Desplegar
+
+on:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+concurrency:
+  group: farlier-${{ github.ref_name }}
+
+permissions:
+  contents: read
+
+jobs:
+  desplegar:
+    name: 🚀 Desplegar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      programas: ${{ steps.desplegar.outputs.programas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # para saber qué ha cambiado desde lo que hay en el VPS
+          persist-credentials: false
+      - id: desplegar
+        env:
+          SECRETOS: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ github.token }}
+          HERRAMIENTA: ""
+        run: |
+          for d in .github/farlier plataforma "$HERRAMIENTA"; do [ -f "$d/farlier.py" ] && break; done
+          python3 "$d/farlier.py" desplegar
+
+  programa:
+    name: 📦 ${{ matrix.sistema }}
+    needs: desplegar
+    if: needs.desplegar.outputs.programas != '[]'
+    strategy:
+      matrix:
+        include: ${{ fromJSON(needs.desplegar.outputs.programas) }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      SISTEMA: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          HERRAMIENTA: ""
+        run: |
+          for d in .github/farlier plataforma "$HERRAMIENTA"; do [ -f "$d/farlier.py" ] && break; done
+          echo "FARLIER=$d/farlier.py" >> "$GITHUB_ENV"
+          python "$d/farlier.py" preparar
+      - if: matrix.msys2 != ''
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: ${{ matrix.msys2 }}
+      - if: matrix.msys2 != ''
+        shell: msys2 {0}
+        run: bash "$(cygpath "$RUNNER_TEMP")/construir.sh"
+      - if: matrix.msys2 == ''
+        run: bash "$RUNNER_TEMP/construir.sh"
+      - run: python "$FARLIER" recoger
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.sistema }}
+          path: farlier-paquetes/
+          if-no-files-found: error
+
+  publicar:
+    name: 🏷️ Publicar
+    needs: programa
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: farlier-paquetes
+          merge-multiple: true
+      - env:
+          SECRETOS: ${{ toJSON(secrets) }}
+          GH_TOKEN: ${{ github.token }}
+          HERRAMIENTA: ""
+        run: |
+          for d in .github/farlier plataforma "$HERRAMIENTA"; do [ -f "$d/farlier.py" ] && break; done
+          python3 "$d/farlier.py" publicar

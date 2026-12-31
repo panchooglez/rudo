@@ -1,0 +1,13 @@
+{
+  "name": "shipping",
+  "rudo": ">=0.9",
+  "models": {
+    "small": "qwen3:4b-instruct"
+  },
+  "programs": {
+    "rate": {
+      "path": "programs/rate.py",
+      "sha256": "06609b31d32f8a18928744a8fcf782494e0abe779bcc9fde4130bbbed73b07e5"
+    }
+  }
+}

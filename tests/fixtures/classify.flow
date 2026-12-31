@@ -1,0 +1,16 @@
+# Classifies support messages by category and urgency.
+flow tickets
+
+step classify
+  model   = "qwen3:4b-instruct"
+  prompt  = """
+Classify this message from a customer.
+category: billing (charges, invoices, refunds), technical (something does not work),
+sales (prices, sign-ups, cancellations) or other.
+urgent: true only if the customer cannot work or asks for immediate help.
+
+{input}
+"""
+  output  = { category: enum("billing", "technical", "sales", "other"), urgent: bool }
+  check   = not (category == "other" and urgent)
+  retry   = 1

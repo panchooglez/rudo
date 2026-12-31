@@ -1,0 +1,16 @@
+build*/
+dist/
+CLAUDE.local.md
+*.exe
+*.o
+*.obj
+__pycache__/
+
+# Files with the data of your inputs
+output*.jsonl
+measurements*.jsonl
+trace*.jsonl
+results/
+
+# Left by an editor extension
+.github/modernize/

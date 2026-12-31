@@ -1,0 +1,20 @@
+# What does this parcel cost? The model reads the note; programs/rate.py computes the price.
+flow shipping
+
+step read
+  model  = "small"
+  prompt = """
+{input}
+
+From the note above, copy the weight in kilos, or 0 if it gives none.
+Then say if it is urgent.
+"""
+  output = { kg: number, urgent: bool }
+  check  = kg > 0
+
+step price
+  exec    = "rate"
+  args    = [read.kg, read.urgent]
+  effects = pure
+  output  = { price: number }
+  check   = price > 0

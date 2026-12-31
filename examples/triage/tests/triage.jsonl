@@ -1,0 +1,4 @@
+{"id": "charged-twice", "input": "I was charged twice this month.", "expect": {"team": "billing"}}
+{"id": "crash", "input": "The app closes as soon as I open it.", "expect": {"team": "support"}}
+{"id": "price", "input": "How much is it for a team of ten?", "expect": {"team": "sales"}}
+{"id": "invoice", "input": "Please send me the invoice for March.", "expect": {"team": "billing"}}

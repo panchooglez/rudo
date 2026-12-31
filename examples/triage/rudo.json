@@ -1,0 +1,5 @@
+{
+  "name": "triage",
+  "rudo": ">=0.9",
+  "models": { "small": "qwen3:4b-instruct" }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>rudo</title>
+  <rect width="512" height="512" rx="88" fill="#b9bbb3"/>
+  <g transform="translate(-3 -38)">
+  <path d="M112 158L136 108L188 100L204 126L206 270L118 270ZM206 116L224 82L278 80L292 106L292 270L206 270ZM292 108L310 84L358 92L372 118L370 270L292 270ZM372 134L386 114L426 126L442 156L432 270L370 270ZM114 250L436 250L430 338L388 404L158 404L112 334ZM72 238L98 206L140 220L164 266L268 276L304 298L306 338L278 362L176 366L112 344L74 296ZM146 392L398 392L416 440L446 500L392 488L352 510L306 492L258 512L212 494L164 508L96 496L130 440Z" fill="#15140f" stroke="#15140f" stroke-width="40" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M146 392L398 392L416 440L446 500L392 488L352 510L306 492L258 512L212 494L164 508L96 496L130 440Z" fill="#e2401b"/>
+  <path d="M114 250L436 250L430 338L388 404L158 404L112 334Z" fill="#efe6d2"/>
+  <path d="M112 158L136 108L188 100L204 126L206 270L118 270Z" fill="#efe6d2" stroke="#15140f" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M206 116L224 82L278 80L292 106L292 270L206 270Z" fill="#efe6d2" stroke="#15140f" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M292 108L310 84L358 92L372 118L370 270L292 270Z" fill="#efe6d2" stroke="#15140f" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M372 134L386 114L426 126L442 156L432 270L370 270Z" fill="#efe6d2" stroke="#15140f" stroke-width="16" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M188 100L204 126L206 270H190L186 150ZM278 80L292 106V270H274L272 130ZM358 92L372 118L370 270H354L352 140ZM426 126L442 156L430 338L388 404H352L404 330L414 200Z" fill="#15140f" stroke="#15140f" stroke-width="5"/>
+  <path d="M170 366L278 362L318 336L330 300L340 352L300 392H190Z" fill="#15140f"/>
+  <path d="M72 238L98 206L140 220L164 266L268 276L304 298L306 338L278 362L176 366L112 344L74 296Z" fill="#efe6d2" stroke="#15140f" stroke-width="19" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path d="M126 446L420 440L428 462L118 470Z" fill="#15140f"/>
+  </g>
+</svg>

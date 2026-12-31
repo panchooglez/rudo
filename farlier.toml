@@ -1,0 +1,29 @@
+# How rudo is built and published on farlier.org. The keys are those of its tool, in Spanish.
+nombre  = "rudo"
+titulo  = "rudo"
+resumen = "Un lenguaje para encadenar código y modelos de IA pequeños que corren en tu ordenador."
+publico = true
+
+[programas.rudo]
+tipo     = "cli"
+sistemas = ["linux-x86_64", "linux-aarch64", "windows-x86_64"]
+publicar = false   # true: a push to main with a new version publishes it
+paquetes = "build/rudo-*"
+msys2    = "mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja"
+
+# The tests run on each system: what fails them is not published.
+[programas.rudo.construir]
+linux = """
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt-get update && sudo apt-get install -y g++-13
+cmake -S . -B build -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_EXE_LINKER_FLAGS=-static
+cmake --build build -j4
+ctest --test-dir build -j4 --output-on-failure
+cd build && cpack
+"""
+windows = """
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build -j4 --output-on-failure
+cd build && cpack
+"""

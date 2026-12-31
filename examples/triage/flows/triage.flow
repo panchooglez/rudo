@@ -1,0 +1,15 @@
+# Which team should read each message? One step, one input per line.
+flow triage
+input = lines
+
+step read
+  model  = "small"
+  prompt = """
+A customer wrote this message to a software company. Choose the team that should answer:
+- sales: asks about prices or wants to buy
+- billing: charges, invoices, refunds
+- support: something does not work
+
+{input}
+"""
+  output = { team: enum("billing", "support", "sales") }
