@@ -20,7 +20,7 @@ jobs:
     outputs:
       programas: ${{ steps.desplegar.outputs.programas }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # para saber qué ha cambiado desde lo que hay en el VPS
           persist-credentials: false
@@ -48,10 +48,10 @@ jobs:
     env:
       SISTEMA: ${{ matrix.sistema }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - env:
@@ -71,7 +71,7 @@ jobs:
       - if: matrix.msys2 == ''
         run: bash "$RUNNER_TEMP/construir.sh"
       - run: python "$FARLIER" recoger
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.sistema }}
           path: farlier-paquetes/
@@ -84,10 +84,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: farlier-paquetes
           merge-multiple: true

@@ -7,7 +7,7 @@ publico = true
 [programas.rudo]
 tipo     = "cli"
 sistemas = ["linux-x86_64", "linux-aarch64", "windows-x86_64"]
-publicar = false   # true: a push to main with a new version publishes it
+publicar = true   # a push to main with a new version publishes it
 paquetes = "build/rudo-*"
 msys2    = "mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja"
 

@@ -617,7 +617,9 @@ def publicar():
     paquetes = sorted(x for x in pathlib.Path("farlier-paquetes").iterdir() if x.is_file())
     sumas = pathlib.Path("farlier-paquetes/SHA256SUMS")
     sumas.write_text("".join(f"{hashlib.sha256(x.read_bytes()).hexdigest()}  {x.name}\n" for x in paquetes), encoding="utf-8", newline="\n")
-    correr("gh", "release", "create", f"v{g['version']}", *paquetes, sumas, "--repo", repo, "--target", os.environ["GITHUB_SHA"], "--title", f"{g['nombre']} {g['version']}", "--generate-notes")
+    # Si al repetir el trabajo la versión ya está, solo falta avisar al catálogo.
+    if subprocess.run(["gh", "release", "view", f"v{g['version']}", "--repo", repo], capture_output=True).returncode:
+        correr("gh", "release", "create", f"v{g['version']}", *paquetes, sumas, "--repo", repo, "--target", os.environ["GITHUB_SHA"], "--title", f"{g['nombre']} {g['version']}", "--generate-notes")
     secretos = leer_secretos()
     Vps(secretos)(guion(p, [], secretos, os.environ["GITHUB_SHA"], repo=repo))
 
